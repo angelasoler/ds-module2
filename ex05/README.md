@@ -15,9 +15,8 @@ The boss wants to segment customers to run targeted email campaigns:
 ## Prerequisites
 1. Module 1 database running with `customers_clean` table
 2. Completed Exercise 04 to determine optimal K
-3. scikit-learn for K-means clustering
-4. Understanding of RFM analysis
-5. Docker and Docker Compose installed (optional)
+3. Jupyter Notebook or JupyterLab installed
+4. Python libraries: psycopg2, pandas, matplotlib, seaborn, numpy, scikit-learn
 
 ## Required Deliverables
 
@@ -44,30 +43,24 @@ The boss wants to segment customers to run targeted email campaigns:
 
 ## Setup
 
-### Option 1: Using Docker Compose
+### Install Dependencies
 ```bash
-# Start Jupyter notebook environment
-docker-compose up -d
-
-# Install Python dependencies
-docker exec -it ds_module2_ex05_jupyter pip install -r /home/jovyan/work/requirements.txt
-
-# Access Jupyter Lab at: http://localhost:8893
+pip install jupyter jupyterlab psycopg2-binary pandas matplotlib seaborn numpy scikit-learn
 ```
 
-### Option 2: Local Python Environment
+### Start Jupyter
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# From ex05 directory
+jupyter notebook Clustering.ipynb
 
-# Run the script
-python Clustering.py
+# Or use JupyterLab
+jupyter lab Clustering.ipynb
 ```
 
 ## Configuration
 
 ### Database Credentials
-Edit in `Clustering.py`:
+Edit in the Jupyter notebook (Cell 2):
 ```python
 DB_CONFIG = {
     'host': 'localhost',
@@ -79,16 +72,17 @@ DB_CONFIG = {
 ```
 
 ### Number of Clusters
-Update based on Exercise 04 results:
+**Important**: Update based on Exercise 04 results (Cell 2):
 ```python
-N_CLUSTERS = 4  # Change to optimal K from Exercise 04
+N_CLUSTERS = 4  # ← Change to optimal K from Exercise 04
 ```
 
 ## Usage
 
-```bash
-python Clustering.py
-```
+1. Open the notebook: `jupyter notebook Clustering.ipynb`
+2. Update database credentials in Cell 2
+3. Update `N_CLUSTERS` based on Exercise 04 elbow analysis
+4. Run all cells: `Cell > Run All` or `Shift + Enter` on each cell
 
 ### Expected Output Files:
 1. `cluster_size.png` - Bar chart of customer counts per segment
@@ -263,13 +257,10 @@ Gold Customers:
 This reveals that 17% of customers generate 63% of revenue (Pareto principle).
 
 ## Files
-- `Clustering.py` - Main Python script (capital C per subject)
-- `docker-compose.yml` - Docker environment (port 8893)
-- `requirements.txt` - Python dependencies
+- `Clustering.ipynb` - Jupyter notebook with all code and analysis
 - `cluster_size.png` - Bar chart visualization
 - `scatter_recency_frequency.png` - 2D scatter plot
 - `scatter_3d_rfm.png` - 3D visualization
-- `clustering_dashboard.png` - Comprehensive dashboard
 - `customer_segments.csv` - Segment assignments (generated)
 - `README.md` - This file
 

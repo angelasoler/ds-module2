@@ -18,7 +18,8 @@ Box plots (also called box-and-whisker plots) are excellent for visualizing:
 ## Prerequisites
 1. Module 1 database running with `customers_clean` table
 2. Purchase event data
-3. Docker and Docker Compose installed (optional)
+3. Jupyter Notebook or JupyterLab installed
+4. Python libraries: psycopg2, pandas, matplotlib, seaborn, numpy
 
 ## Expected Outputs
 
@@ -60,29 +61,23 @@ Side-by-side visualization comparing both distributions
 
 ## Setup
 
-### Option 1: Using Docker Compose
+### Install Dependencies
 ```bash
-# Start Jupyter notebook environment
-docker-compose up -d
-
-# Install Python dependencies
-docker exec -it ds_module2_ex02_jupyter pip install -r /home/jovyan/work/requirements.txt
-
-# Access Jupyter Lab at: http://localhost:8890
+pip install jupyter psycopg2-binary pandas matplotlib seaborn numpy
 ```
 
-### Option 2: Local Python Environment
+### Start Jupyter
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# From ex02 directory
+jupyter notebook mustache.ipynb
 
-# Run the script
-python mustache.py
+# Or use JupyterLab
+jupyter lab mustache.ipynb
 ```
 
 ## Configuration
 
-Edit database credentials in `mustache.py`:
+Edit database credentials in the Jupyter notebook (Cell 3):
 ```python
 DB_CONFIG = {
     'host': 'localhost',
@@ -95,9 +90,9 @@ DB_CONFIG = {
 
 ## Usage
 
-```bash
-python mustache.py
-```
+1. Open the notebook: `jupyter notebook mustache.ipynb`
+2. Update database credentials in Cell 3
+3. Run all cells: `Cell > Run All` or `Shift + Enter` on each cell
 
 ### Expected Output Files:
 1. `boxplot_individual_prices.png` - Box plot of all purchase prices
@@ -171,9 +166,7 @@ Values outside these bounds are considered outliers.
 - Customer segmentation opportunity
 
 ## Files
-- `mustache.py` - Main Python script
-- `docker-compose.yml` - Docker environment (port 8890)
-- `requirements.txt` - Python dependencies
+- `mustache.ipynb` - Jupyter notebook with all code and analysis
 - `boxplot_individual_prices.png` - Generated box plot
 - `boxplot_basket_prices.png` - Generated box plot
 - `boxplot_comparison.png` - Comparison visualization

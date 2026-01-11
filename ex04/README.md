@@ -11,8 +11,8 @@ This exercise prepares for Exercise 05 (actual clustering) by determining how ma
 ## Prerequisites
 1. Module 1 database running with `customers_clean` table
 2. Purchase event data for RFM calculation
-3. scikit-learn installed for K-means
-4. Docker and Docker Compose installed (optional)
+3. Jupyter Notebook or JupyterLab installed
+4. Python libraries: psycopg2, pandas, matplotlib, seaborn, numpy, scikit-learn
 
 ## Key Concepts
 
@@ -63,29 +63,23 @@ WCSS
 
 ## Setup
 
-### Option 1: Using Docker Compose
+### Install Dependencies
 ```bash
-# Start Jupyter notebook environment
-docker-compose up -d
-
-# Install Python dependencies
-docker exec -it ds_module2_ex04_jupyter pip install -r /home/jovyan/work/requirements.txt
-
-# Access Jupyter Lab at: http://localhost:8892
+pip install jupyter jupyterlab psycopg2-binary pandas matplotlib seaborn numpy scikit-learn
 ```
 
-### Option 2: Local Python Environment
+### Start Jupyter
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# From ex04 directory
+jupyter notebook elbow.ipynb
 
-# Run the script
-python elbow.py
+# Or use JupyterLab
+jupyter lab elbow.ipynb
 ```
 
 ## Configuration
 
-Edit database credentials in `elbow.py`:
+Edit database credentials in the Jupyter notebook (Cell 2):
 ```python
 DB_CONFIG = {
     'host': 'localhost',
@@ -98,9 +92,9 @@ DB_CONFIG = {
 
 ## Usage
 
-```bash
-python elbow.py
-```
+1. Open the notebook: `jupyter notebook elbow.ipynb`
+2. Update database credentials in Cell 2
+3. Run all cells: `Cell > Run All` or `Shift + Enter` on each cell
 
 ### Expected Output Files:
 1. `elbow_plot.png` - Main elbow curve with suggested K
@@ -233,9 +227,7 @@ KMeans(
 - `max_iter=300`: Allows convergence for complex data
 
 ## Files
-- `elbow.py` - Main Python script
-- `docker-compose.yml` - Docker environment (port 8892)
-- `requirements.txt` - Python dependencies (includes scikit-learn)
+- `elbow.ipynb` - Jupyter notebook with all code and analysis
 - `elbow_plot.png` - Main elbow curve visualization
 - `elbow_analysis.png` - Comprehensive analysis with distributions
 - `README.md` - This file

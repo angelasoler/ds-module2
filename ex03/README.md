@@ -16,7 +16,8 @@ These metrics help identify:
 ## Prerequisites
 1. Module 1 database running with `customers_clean` table
 2. Purchase event data aggregated by user_id
-3. Docker and Docker Compose installed (optional)
+3. Jupyter Notebook or JupyterLab installed
+4. Python libraries: psycopg2, pandas, matplotlib, seaborn, numpy
 
 ## Expected Outputs
 
@@ -50,29 +51,23 @@ Four-panel visualization showing:
 
 ## Setup
 
-### Option 1: Using Docker Compose
+### Install Dependencies
 ```bash
-# Start Jupyter notebook environment
-docker-compose up -d
-
-# Install Python dependencies
-docker exec -it ds_module2_ex03_jupyter pip install -r /home/jovyan/work/requirements.txt
-
-# Access Jupyter Lab at: http://localhost:8891
+pip install jupyter psycopg2-binary pandas matplotlib seaborn numpy
 ```
 
-### Option 2: Local Python Environment
+### Start Jupyter
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# From ex03 directory
+jupyter notebook Building.ipynb
 
-# Run the script
-python Building.py
+# Or use JupyterLab
+jupyter lab Building.ipynb
 ```
 
 ## Configuration
 
-Edit database credentials in `Building.py`:
+Edit database credentials in the Jupyter notebook (Cell 2):
 ```python
 DB_CONFIG = {
     'host': 'localhost',
@@ -85,9 +80,9 @@ DB_CONFIG = {
 
 ## Usage
 
-```bash
-python Building.py
-```
+1. Open the notebook: `jupyter notebook Building.ipynb`
+2. Update database credentials in Cell 2
+3. Run all cells: `Cell > Run All` or `Shift + Enter` on each cell
 
 ### Expected Output Files:
 1. `barchart_frequency.png` - Customer distribution by purchase count
@@ -203,9 +198,7 @@ This creates one row per customer with their:
 - Total amount spent
 
 ## Files
-- `Building.py` - Main Python script (note: capital B per subject)
-- `docker-compose.yml` - Docker environment (port 8891)
-- `requirements.txt` - Python dependencies
+- `Building.ipynb` - Jupyter notebook with all code and analysis
 - `barchart_frequency.png` - Frequency distribution
 - `barchart_spending.png` - Spending distribution
 - `barchart_combined_analysis.png` - Comprehensive analysis
